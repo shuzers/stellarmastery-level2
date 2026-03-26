@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Dashboard — Proof of Self</title>
+<meta name="description" content="Manage your XLM commitments on the Proof of Self dashboard."/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          "inverse-on-surface": "#2f3035",
+          "outline-variant": "#494454",
+          "tertiary": "#cebdff",
+          "primary-fixed-dim": "#d0bcff",
+          "secondary-container": "#0566d9",
+          "inverse-primary": "#6d3bd7",
+          "on-secondary-container": "#e6ecff",
+          "on-error": "#690005",
+          "on-primary": "#3c0091",
+          "surface-container-high": "#282a2e",
+          "tertiary-fixed": "#e8ddff",
+          "on-background": "#e2e2e8",
+          "on-tertiary": "#381385",
+          "surface-container-low": "#1a1c20",
+          "tertiary-container": "#9b7fed",
+          "on-secondary-fixed": "#001a42",
+          "primary-container": "#a078ff",
+          "surface-variant": "#333539",
+          "primary-fixed": "#e9ddff",
+          "on-secondary-fixed-variant": "#004395",
+          "surface-dim": "#111317",
+          "outline": "#958ea0",
+          "on-surface-variant": "#cbc3d7",
+          "primary": "#d0bcff",
+          "on-tertiary-fixed": "#21005e",
+          "background": "#111317",
+          "surface-tint": "#d0bcff",
+          "secondary-fixed": "#d8e2ff",
+          "inverse-surface": "#e2e2e8",
+          "on-primary-fixed-variant": "#5516be",
+          "surface-container-highest": "#333539",
+          "error-container": "#93000a",
+          "on-tertiary-container": "#31057e",
+          "on-primary-container": "#340080",
+          "on-surface": "#e2e2e8",
+          "on-primary-fixed": "#23005c",
+          "secondary": "#adc6ff",
+          "on-tertiary-fixed-variant": "#4f319c",
+          "error": "#ffb4ab",
+          "on-secondary": "#002e6a",
+          "surface-container-lowest": "#0c0e12",
+          "secondary-fixed-dim": "#adc6ff",
+          "surface": "#111317",
+          "surface-container": "#1e2024",
+          "surface-bright": "#37393e",
+          "on-error-container": "#ffdad6",
+          "tertiary-fixed-dim": "#cebdff"
+        },
+        fontFamily: { "headline": ["Manrope"], "body": ["Inter"], "label": ["Inter"] },
+        borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+      },
+    },
+  }
+</script>
+<style>
+  body { background-color: #111317; color: #e2e2e8; font-family: 'Inter', sans-serif; }
+  .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+  .glass-effect { backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
+</style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+<!-- Toast notification -->
+<div id="toast" class="fixed bottom-6 right-6 z-50 px-5 py-3 rounded-xl text-sm font-bold shadow-2xl transition-all duration-300 opacity-0 translate-y-4 bg-primary text-on-primary pointer-events-none"></div>
+
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-[#111317]/80 backdrop-blur-xl shadow-[0_20px_40px_rgba(0,0,0,0.4)]">
+  <div class="max-w-7xl mx-auto flex justify-between items-center px-6 py-4">
+    <a href="/" class="text-2xl font-bold tracking-tighter bg-gradient-to-r from-[#d0bcff] to-[#adc6ff] bg-clip-text text-transparent font-headline">
+      Proof of Self
+    </a>
+    <div class="flex items-center gap-6">
+      <div class="hidden md:flex items-center gap-8 font-headline tracking-tighter">
+        <a class="text-[#d0bcff] font-semibold border-b-2 border-[#d0bcff] pb-1" href="#">Dashboard</a>
+        <a class="text-[#cbc3d7] hover:text-[#e2e2e8] transition-colors" href="#">History</a>
+        <a class="text-[#cbc3d7] hover:text-[#e2e2e8] transition-colors" href="#">Governance</a>
+      </div>
+      <!-- Wallet button -->
+      <button id="connect-wallet-btn"
+        class="bg-gradient-to-r from-[#d0bcff] to-[#adc6ff] text-[#3c0091] px-5 py-2 rounded-xl font-bold text-sm hover:shadow-[0_0_15px_rgba(208,188,255,0.4)] active:scale-95 transition-all duration-300 max-w-[200px] truncate">
+        Connect Wallet
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Main Content -->
+<main class="flex-grow pt-32 pb-20 px-6 max-w-7xl mx-auto w-full">
+
+  <!-- Header Section -->
+  <header class="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
+    <div>
+      <h1 class="text-4xl md:text-5xl font-headline font-extrabold tracking-tighter text-on-surface mb-2">My Sovereignty.</h1>
+      <p class="text-on-surface-variant font-body max-w-lg">Commit to your digital evolution. Stake your integrity on the chain.</p>
+    </div>
+
+    <!-- Pressure Meter -->
+    <div class="bg-surface-container rounded-2xl p-6 min-w-[280px]">
+      <div class="flex justify-between items-center mb-3">
+        <span class="text-xs font-label text-on-surface-variant uppercase tracking-wider">Commitment Pressure</span>
+        <span class="material-symbols-outlined text-primary text-xl">speed</span>
+      </div>
+      <div class="h-2 w-full bg-surface-container-lowest rounded-full overflow-hidden">
+        <div id="pressure-meter-fill" class="h-full bg-gradient-to-r from-secondary to-primary w-0 rounded-full shadow-[0_0_12px_rgba(208,188,255,0.4)] transition-all duration-700"></div>
+      </div>
+      <div class="flex justify-between mt-2 text-xs font-label text-on-surface-variant/60">
+        <span>Ethereal</span>
+        <span id="pressure-meter-level">No stake yet</span>
+        <span>High Intensity</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── "No wallet" gate ───────────────────────────────────────────────────── -->
+  <div id="empty-wallet" class="hidden flex-col items-center justify-center py-24 bg-surface-container/30 rounded-2xl border-2 border-dashed border-outline-variant/20 mb-8">
+    <span class="material-symbols-outlined text-6xl text-outline-variant/40 mb-4">account_balance_wallet</span>
+    <h3 class="text-xl font-headline font-bold text-on-surface-variant mb-2">Connect your wallet to begin</h3>
+    <p class="text-on-surface-variant/60 text-sm mb-6">Link your Freighter or Albedo wallet to get started.</p>
+    <button id="connect-wallet-gate-btn"
+      class="bg-gradient-to-r from-primary to-secondary text-on-primary font-bold px-8 py-3 rounded-xl hover:shadow-[0_0_20px_rgba(208,188,255,0.3)] transition-all duration-300 active:scale-95">
+      Connect Wallet
+    </button>
+  </div>
+
+  <!-- ── Dashboard content (shown after wallet connected) ──────────────────── -->
+  <div id="dashboard-content" class="hidden">
+
+    <!-- Dashboard Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+
+      <!-- Left Column: Create Commitment -->
+      <section class="lg:col-span-5 flex flex-col gap-6">
+        <div class="bg-surface-container rounded-lg p-8 relative overflow-hidden">
+          <div class="relative z-10">
+            <div class="flex items-center gap-3 mb-6">
+              <span class="material-symbols-outlined text-primary">edit_note</span>
+              <h2 class="text-xl font-headline font-bold text-on-surface">Forge New Commitment</h2>
+            </div>
+
+            <!-- Inline error -->
+            <div id="inline-error" class="hidden bg-error/10 border border-error/30 text-error text-sm rounded-xl px-4 py-3 mb-4"></div>
+
+            <div class="space-y-5">
+              <div class="space-y-2">
+                <label for="goal-input" class="text-sm font-label text-on-surface-variant px-1">What will you achieve?</label>
+                <textarea id="goal-input"
+                  class="w-full bg-surface-container-lowest border-none rounded-2xl p-4 text-on-surface placeholder:text-outline/40 focus:ring-1 focus:ring-primary/50 min-h-[100px] transition-all resize-none"
+                  placeholder="Write your soul-bound goal..."></textarea>
+              </div>
+              <div class="grid grid-cols-2 gap-4">
+                <div class="space-y-2">
+                  <label for="stake-input" class="text-sm font-label text-on-surface-variant px-1">Stake (XLM)</label>
+                  <input id="stake-input"
+                    class="w-full bg-surface-container-lowest border-none rounded-2xl py-3 px-4 text-on-surface focus:ring-1 focus:ring-primary/50 transition-all"
+                    placeholder="0.00" type="number" min="0.01" step="0.01"/>
+                </div>
+                <div class="space-y-2">
+                  <label for="deadline-input" class="text-sm font-label text-on-surface-variant px-1">Deadline</label>
+                  <input id="deadline-input"
+                    class="w-full bg-surface-container-lowest border-none rounded-2xl py-3 px-4 text-on-surface focus:ring-1 focus:ring-primary/50 transition-all"
+                    type="date"/>
+                </div>
+              </div>
+              <button id="stake-btn"
+                class="w-full bg-gradient-to-r from-primary to-secondary text-on-primary py-4 rounded-xl font-bold font-headline tracking-tight hover:shadow-[0_0_20px_rgba(208,188,255,0.3)] transition-all duration-300 active:scale-95 flex items-center justify-center gap-2 group">
+                Stake Commitment
+                <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Transaction Status Component -->
+        <div id="tx-status" class="hidden bg-surface-container-low rounded-xl p-5 items-center justify-between gap-4 border border-outline-variant/10 flex-wrap"></div>
+
+        <!-- Activity Feed -->
+        <div class="bg-surface-container rounded-xl p-6">
+          <div class="flex items-center gap-2 mb-4">
+            <span class="material-symbols-outlined text-secondary text-xl">history</span>
+            <h3 class="text-sm font-headline font-bold text-on-surface uppercase tracking-wider">Activity Feed</h3>
+          </div>
+          <div id="activity-feed" class="max-h-40 overflow-y-auto space-y-1">
+            <p class="text-on-surface-variant/50 text-sm text-center py-4">No activity yet.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Column: Active Commitments -->
+      <section class="lg:col-span-7 space-y-6">
+
+        <!-- Active Commitment Card -->
+        <div id="active-commitment-card" class="hidden bg-surface-container-high rounded-lg p-8 glass-effect border border-outline-variant/5 relative group">
+          <!-- Background blob -->
+          <div class="absolute -right-20 -top-20 w-64 h-64 bg-primary/5 rounded-full blur-[100px] pointer-events-none"></div>
+
+          <div class="relative z-10">
+            <!-- Top row: badge + amount -->
+            <div class="flex flex-col md:flex-row justify-between items-start gap-4 mb-6">
+              <div class="flex-grow">
+                <div class="flex items-center gap-3 mb-3">
+                  <span id="status-badge" class="text-xs font-bold px-3 py-1 rounded-full tracking-widest uppercase bg-primary/20 text-primary">ACTIVE</span>
+                  <span class="text-on-surface-variant text-xs font-label">Soul-bound goal</span>
+                </div>
+                <h3 id="active-goal-text" class="text-2xl font-headline font-bold text-on-surface leading-tight">—</h3>
+              </div>
+              <div class="text-right flex-shrink-0">
+                <p class="text-on-surface-variant text-xs font-label mb-1">Staked Amount</p>
+                <p id="active-stake-amount" class="text-3xl font-headline font-extrabold text-primary">—</p>
+              </div>
+            </div>
+
+            <!-- Countdown + status row -->
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-6 mb-8 py-6 border-y border-outline-variant/10">
+              <div>
+                <p class="text-on-surface-variant text-xs font-label mb-2">Time Remaining</p>
+                <div class="flex items-baseline gap-0.5 flex-wrap">
+                  <span id="timer-d" class="text-2xl font-headline font-bold">--</span><span class="text-xs text-on-surface-variant mr-1">D</span>
+                  <span id="timer-h" class="text-2xl font-headline font-bold">--</span><span class="text-xs text-on-surface-variant mr-1">H</span>
+                  <span id="timer-m" class="text-2xl font-headline font-bold">--</span><span class="text-xs text-on-surface-variant mr-1">M</span>
+                  <span id="timer-s" class="text-2xl font-headline font-bold">--</span><span class="text-xs text-on-surface-variant">S</span>
+                </div>
+              </div>
+              <div>
+                <p class="text-on-surface-variant text-xs font-label mb-2">Protocol Status</p>
+                <div class="flex items-center gap-2">
+                  <div class="w-2 h-2 bg-primary rounded-full animate-pulse shadow-[0_0_8px_rgba(208,188,255,0.8)]"></div>
+                  <span class="text-sm font-bold text-on-surface">LIVE_MONITOR</span>
+                </div>
+              </div>
+              <div class="hidden md:block">
+                <p class="text-on-surface-variant text-xs font-label mb-2">Risk Level</p>
+                <span id="risk-level" class="text-sm font-bold text-primary">TRACKING</span>
+              </div>
+            </div>
+
+            <!-- Action buttons -->
+            <div class="flex flex-wrap gap-3">
+              <button id="btn-success"
+                class="bg-surface-container-highest text-on-surface px-5 py-3 rounded-xl font-bold transition-all duration-200 flex items-center gap-2 group hover:bg-surface-bright active:scale-95">
+                <span class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform">check_circle</span>
+                Mark as Success
+              </button>
+              <button id="btn-failed"
+                class="bg-surface-container-highest text-on-surface px-5 py-3 rounded-xl font-bold transition-all duration-200 flex items-center gap-2 group hover:bg-surface-bright active:scale-95">
+                <span class="material-symbols-outlined text-error group-hover:scale-110 transition-transform">cancel</span>
+                Mark as Failed
+              </button>
+              <button id="btn-withdraw"
+                class="bg-surface-container-highest text-on-surface px-5 py-3 rounded-xl font-bold transition-all duration-200 flex items-center gap-2 group hover:bg-surface-bright active:scale-95">
+                <span class="material-symbols-outlined text-secondary group-hover:scale-110 transition-transform">account_balance_wallet</span>
+                Withdraw Funds
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Empty State (no commitment) -->
+        <div id="empty-state" class="hidden mt-4 flex-col items-center justify-center py-20 bg-surface-container/30 rounded-lg border-2 border-dashed border-outline-variant/20">
+          <span class="material-symbols-outlined text-6xl text-outline-variant/40 mb-4">folder_off</span>
+          <h3 class="text-xl font-headline font-bold text-on-surface-variant">No active commitments yet</h3>
+          <p class="text-on-surface-variant/60 max-w-xs text-center mt-2">Forge your first bond to start tracking your digital journey.</p>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<!-- Footer -->
+<footer class="w-full mt-auto flex flex-col md:flex-row justify-between items-center px-8 py-12 bg-[#0c0e12] border-t border-[#494454]/15 text-sm">
+  <div class="text-lg font-bold text-[#e2e2e8] mb-4 md:mb-0 font-headline">Proof of Self</div>
+  <div class="text-[#cbc3d7]/60 mb-6 md:mb-0">© 2024 Proof of Self. The Digital Ethereal.</div>
+  <div class="flex gap-8">
+    <a class="text-[#cbc3d7]/60 hover:text-[#d0bcff] transition-colors" href="#">Privacy</a>
+    <a class="text-[#cbc3d7]/60 hover:text-[#d0bcff] transition-colors" href="#">Terms</a>
+    <a class="text-[#cbc3d7]/60 hover:text-[#d0bcff] transition-colors" href="#">Docs</a>
+    <a class="text-[#cbc3d7]/60 hover:text-[#d0bcff] transition-colors" href="#">Security</a>
+  </div>
+</footer>
+
+<!-- Mobile FAB -->
+<button class="fixed bottom-8 right-8 w-14 h-14 bg-gradient-to-tr from-primary to-secondary text-on-primary rounded-full shadow-[0_10px_30px_rgba(0,0,0,0.5)] flex items-center justify-center hover:scale-110 transition-transform active:scale-90 md:hidden" id="fab-create">
+  <span class="material-symbols-outlined text-2xl">add</span>
+</button>
+
+<script type="module" src="/src/main.js"></script>
+<script>
+  // Wire the wallet gate button and FAB (outside module scope for reliability)
+  document.addEventListener('DOMContentLoaded', () => {
+    const gateBtn = document.getElementById('connect-wallet-gate-btn');
+    const navBtn  = document.getElementById('connect-wallet-btn');
+    if (gateBtn) gateBtn.addEventListener('click', () => navBtn?.click());
+
+    const fab = document.getElementById('fab-create');
+    if (fab) fab.addEventListener('click', () => {
+      document.getElementById('goal-input')?.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+</script>
+</body></html>
